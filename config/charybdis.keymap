@@ -1,3 +1,6 @@
+#define ZMK_POINTING_DEFAULT_MOVE_VAL 1000
+#define ZMK_POINTING_DEFAULT_SCRL_VAL 12
+
 #include <dt-bindings/zmk/mouse.h>
 #include <input/processors.dtsi>
 #include <zephyr/dt-bindings/input/input-event-codes.h>
@@ -54,9 +57,6 @@
 #define NUMP   2   // Botón 1 Izq (Números + Flechas + Rueda de Volumen)
 #define TUNE   3   // Botón 1 + 2 Izq (F1-F12, Multimedia, BT, RGB, Windows)
 #define GAMING 4   // Botón 2 Der (Toggle)
-
-#define ZMK_POINTING_DEFAULT_MOVE_VAL 1000
-#define ZMK_POINTING_DEFAULT_SCRL_VAL 12
 
 &lt {
     tapping-term-ms = <200>;
@@ -124,7 +124,7 @@
         layer_0 {
             bindings = <
 &kp ESC          &kp Q  &kp W  &kp E     &kp R     &kp T            &kp Y      &kp U      &kp I        &kp O      &kp P         &kp BSPC
-&mt LSHFT TAB    &kp A  &kp S  &kp D     &kp F     &kp G            &kp H      &kp J      &kp K        &kp L      &kp LA_PLUS   &mt RSHFT LA_SLASH
+&mt LSHFT TAB    &kp A  &kp S  &kp D     &kp F     &kp G            &kp H      &kp J      &kp K        &kp L      &kp LA_PLUS   &kp RSHFT
 &kp LCTRL        &kp Z  &kp X  &kp C     &kp V     &kp B            &kp N      &kp M      &kp LA_COMM  &kp LA_DOT &kp LA_MINUS  &kp LA_QUOTE
                                &mo NUMP  &mo SYMB  &kp SPACE        &mkp MCLK  &kp ENTER  &tog GAMING
             >;
@@ -168,7 +168,7 @@
         layer_4 {
             bindings = <
 &kp ESC         &kp Q  &kp W  &kp E     &kp R     &kp T            &kp Y      &kp U      &kp I        &kp O      &kp P         &kp BSPC
-&kp TAB         &kp A  &kp S  &kp D     &kp F     &kp G            &kp H      &kp J      &kp K        &kp L      &kp LA_PLUS   &mt RSHFT LA_SLASH
+&kp TAB         &kp A  &kp S  &kp D     &kp F     &kp G            &kp H      &kp J      &kp K        &kp L      &kp LA_PLUS   &kp RSHFT
 &kp LCTRL       &kp Z  &kp X  &kp C     &kp V     &kp B            &kp N      &kp M      &kp LA_COMM  &kp LA_DOT &kp LA_MINUS  &kp LA_QUOTE
                               &mo NUMP  &mo SYMB  &kp SPACE        &mkp MCLK  &kp ENTER  &tog GAMING
             >;
