@@ -11,10 +11,11 @@
 
 /* Capas */
 #define BASE   0
-#define SYMB   1   /* Boton 1 o 2 Izq (mantener: simbolos, acentos, ñ, @, Volumen) */
+#define SYMB   1   /* Boton 2 Izq (mantener: simbolos, flechas, Volumen) */
 #define NUMP   2   /* Boton 3 Der (mantener: numeros + clics U/I + WIN en B1 Izq) */
-#define TUNE   3   /* Boton 1/2 Izq + Boton 3 Der (F1-F12, BT, Windows shortcuts, Multimedia) */
+#define TUNE   3   /* Boton 2 Izq + Boton 3 Der (F1-F12, BT, Windows shortcuts, Multimedia) */
 #define GAMING 4   /* 3 toques en Boton 3 Der (Toggle Gaming + numeros derecha + clics + Volumen) */
+#define ACCENT 5   /* Boton 1 Izq (mantener: á/é/í/ó/ú en vocales, ñ en N, @ en Q) */
 
 &lt {
     tapping-term-ms = <200>;
@@ -57,6 +58,48 @@
         };
     };
 
+    macros {
+        accent_a: accent_a {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp LBKT>, <&kp A>;
+        };
+
+        accent_e: accent_e {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp LBKT>, <&kp E>;
+        };
+
+        accent_i: accent_i {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp LBKT>, <&kp I>;
+        };
+
+        accent_o: accent_o {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp LBKT>, <&kp O>;
+        };
+
+        accent_u: accent_u {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp LBKT>, <&kp U>;
+        };
+    };
+
     conditional_layers {
         compatible = "zmk,conditional-layers";
         tri_layer {
@@ -91,7 +134,7 @@
         compatible = "zmk,keymap";
 
         /* 0: BASE
-         * Pulgar Izq (izq -> der): [Capa 1: SYMB (acentos+ñ+@+Vol)] [Capa 1: SYMB] [SPACE]
+         * Pulgar Izq (izq -> der): [Capa 5: ACCENT (áéíóú+ñ+@)] [Capa 1: SYMB] [SPACE]
          * Pulgar Der (izq -> der): [Clic Rueda: MCLK] [ENTER] [Mantener: NUMP / 3 toques: GAMING]
          */
         layer_0 {
@@ -99,15 +142,15 @@
 &kp ESC       &kp Q  &kp W  &kp E             &kp R     &kp T        &kp Y      &kp U      &kp I      &kp O    &kp P     &kp BSPC
 &mt LSHFT TAB &kp A  &kp S  &kp D             &kp F     &kp G        &kp H      &kp J      &kp K      &kp L    &kp RBKT  &kp RSHFT
 &kp LCTRL     &kp Z  &kp X  &kp C             &kp V     &kp B        &kp N      &kp M      &kp COMMA  &kp DOT  &kp FSLH  &kp MINUS
-                            &mo SYMB          &mo SYMB  &kp SPACE    &mkp MCLK  &kp ENTER  &td_nump_gaming
+                            &mo ACCENT        &mo SYMB  &kp SPACE    &mkp MCLK  &kp ENTER  &td_nump_gaming
             >;
             sensor-bindings = <&scroll_vertical_encoder>, <&scroll_vertical_encoder>;
         };
 
-        /* 1: SYMB (Simbolos + @ en Q + Acentos en M/, + ñ en N + PSCRN en Y + HOME en U + Flechas + Rueda=Volumen) */
+        /* 1: SYMB (Simbolos + Acentos en M/, + ñ en N + PSCRN en Y + HOME en U + Flechas + Rueda=Volumen) */
         layer_1 {
             bindings = <
-&kp DEL      &kp RA(Q)     &kp LS(EQUAL) &kp LS(N3)    &kp LS(N4)      &kp LS(N5)         &kp PSCRN  &kp HOME   &kp UP       &kp END      &kp LS(N0)    &kp BSPC
+&kp DEL      &kp LS(N1)    &kp LS(EQUAL) &kp LS(N3)    &kp LS(N4)      &kp LS(N5)         &kp PSCRN  &kp HOME   &kp UP       &kp END      &kp LS(N0)    &kp BSPC
 &kp SQT      &kp BSLH      &kp LS(SQT)   &kp LS(BSLH)  &kp LS(N8)      &kp LS(N9)         &none      &kp LEFT   &kp DOWN     &kp RIGHT    &kp RA(MINUS) &kp LS(N7)
 &kp GRAVE    &kp LS(N6)    &kp EQUAL     &kp LS(MINUS) &kp NON_US_BSLH &kp LS(NON_US_BSLH) &kp SEMI  &kp LBKT   &kp RA(BSLH) &kp RA(GRAVE)&kp RA(RBKT)  &kp LS(GRAVE)
                                          &kp LALT      &trans          &kp SPACE          &mkp MCLK  &kp ENTER  &trans
@@ -143,9 +186,20 @@
 &kp ESC    &kp Q  &kp W  &kp E             &kp R     &kp T        &kp Y      &kp N1     &kp N2     &kp N3   &kp P     &kp BSPC
 &kp TAB    &kp A  &kp S  &kp D             &kp F     &kp G        &kp H      &kp N4     &kp N5     &kp N6   &kp RBKT  &kp RSHFT
 &kp LCTRL  &kp Z  &kp X  &kp C             &kp V     &kp B        &mkp RCLK  &kp N7     &kp N8     &kp N9   &kp FSLH  &kp N0
-                         &mo SYMB          &mo SYMB  &kp SPACE    &mkp MCLK  &mkp LCLK  &td_nump_gaming
+                         &mo ACCENT        &mo SYMB  &kp SPACE    &mkp MCLK  &mkp LCLK  &td_nump_gaming
             >;
             sensor-bindings = <&volume_encoder>, <&volume_encoder>;
+        };
+
+        /* 5: ACCENT (Mantener Boton 1 Izq: á/é/í/ó/ú en vocales, ñ en N, @ en Q) */
+        layer_5 {
+            bindings = <
+&trans  &kp RA(Q)  &trans  &accent_e  &trans  &trans      &trans    &accent_u  &accent_i  &accent_o  &trans  &trans
+&trans  &accent_a  &trans  &trans     &trans  &trans      &trans    &trans     &trans     &trans     &trans  &trans
+&trans  &trans     &trans  &trans     &trans  &trans      &kp SEMI  &trans     &trans     &trans     &trans  &trans
+                           &trans     &trans  &trans      &trans    &trans     &trans
+            >;
+            sensor-bindings = <&scroll_vertical_encoder>, <&scroll_vertical_encoder>;
         };
     };
 };
