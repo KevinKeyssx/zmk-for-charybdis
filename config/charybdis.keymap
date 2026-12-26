@@ -14,8 +14,9 @@
 #define SYMB   1   /* Boton 2 Izq (mantener: simbolos, flechas, Scroll Horizontal) */
 #define NUMP   2   /* Boton 3 Der (mantener: numeros + clics U/I + WIN en B1 Izq) */
 #define TUNE   3   /* Boton 2 Izq + Boton 3 Der (F1-F12, BT, Windows shortcuts, Multimedia) */
-#define GAMING 4   /* 3 toques en Boton 3 Der (Toggle Gaming + ESC/LSHFT, 1-4/0/I, 5-9/M, RCLK/,/P/H/U/K, LCLK + Scroll Vertical) */
-#define ACCENT 5   /* Boton 1 Izq (mantener: á/é/í/ó/ú en vocales, ñ en N, @ en Q, Volumen) */
+#define ACCENT 4   /* 2 toques (mantener 2do) en Boton 3 Der (á/é/í/ó/ú en vocales, ñ en N, @ en Q) */
+#define VOL    5   /* Boton 1 Izq (1 toque: WIN | mantener: Volumen en rueda + atajos Win+tecla) */
+/* #define GAMING 6   (Desactivada temporalmente) */
 
 &lt {
     tapping-term-ms = <200>;
@@ -49,12 +50,12 @@
 
 / {
     behaviors {
-        /* Mantener: Capa 2 (NUMP) | 2 toques: nada | 3 toques: Toggle GAMING */
-        td_nump_gaming: td_nump_gaming {
+        /* Mantener 1ra vez: Capa 2 (NUMP) | 2 toques (mantener 2do): Capa 4 (ACCENT) */
+        td_nump_accent: td_nump_accent {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <250>;
-            bindings = <&mo NUMP>, <&none>, <&tog GAMING>;
+            tapping-term-ms = <200>;
+            bindings = <&mo NUMP>, <&mo ACCENT>;
         };
     };
 
@@ -112,14 +113,14 @@
         compatible = "zmk,behavior-sensor-rotate";
         #sensor-binding-cells = <0>;
         bindings = <&msc SCRL_DOWN>, <&msc SCRL_UP>;
-        tap-ms = <100>;
+        tap-ms = <25>;
     };
 
     scroll_horizontal_encoder: scroll_horizontal_encoder {
         compatible = "zmk,behavior-sensor-rotate";
         #sensor-binding-cells = <0>;
         bindings = <&msc SCRL_LEFT>, <&msc SCRL_RIGHT>;
-        tap-ms = <100>;
+        tap-ms = <25>;
     };
 
     /* Volumen corregido (sentido invertido respecto al anterior) */
@@ -127,22 +128,22 @@
         compatible = "zmk,behavior-sensor-rotate";
         #sensor-binding-cells = <0>;
         bindings = <&kp C_VOL_DN>, <&kp C_VOL_UP>;
-        tap-ms = <100>;
+        tap-ms = <25>;
     };
 
     keymap {
         compatible = "zmk,keymap";
 
         /* 0: BASE
-         * Pulgar Izq (izq -> der): [Capa 5: ACCENT (áéíóú+ñ+@+Vol)] [Capa 1: SYMB] [SPACE]
-         * Pulgar Der (izq -> der): [Clic Rueda: MCLK] [ENTER] [Mantener: NUMP / 3 toques: GAMING]
+         * Pulgar Izq (izq -> der): [1 toque: WIN / Mantener: VOL] [Capa 1: SYMB] [SPACE]
+         * Pulgar Der (izq -> der): [Clic Rueda: MCLK] [ENTER] [Mantener: NUMP / 2x Mantener: ACCENT]
          */
         layer_0 {
             bindings = <
 &kp ESC       &kp Q  &kp W  &kp E             &kp R     &kp T        &kp Y      &kp U      &kp I      &kp O    &kp P     &kp BSPC
 &mt LSHFT TAB &kp A  &kp S  &kp D             &kp F     &kp G        &kp H      &kp J      &kp K      &kp L    &kp RBKT  &kp RSHFT
 &kp LCTRL     &kp Z  &kp X  &kp C             &kp V     &kp B        &kp N      &kp M      &kp COMMA  &kp DOT  &kp FSLH  &kp MINUS
-                            &mo ACCENT        &mo SYMB  &kp SPACE    &mkp MCLK  &kp ENTER  &td_nump_gaming
+                            &lt VOL LGUI      &mo SYMB  &kp SPACE    &mkp MCLK  &kp ENTER  &td_nump_accent
             >;
             sensor-bindings = <&scroll_vertical_encoder>, <&scroll_vertical_encoder>;
         };
@@ -180,24 +181,35 @@
             sensor-bindings = <&scroll_vertical_encoder>, <&scroll_vertical_encoder>;
         };
 
-        /* 4: GAMING (3 toques en Boton 3 Der: ESC/LSHFT izq, 1-4/0/I y 5-9/M der, RCLK/,/P/H/U/K, pulgares CTRL/WIN/LCLK, Rueda=Scroll Vertical) */
-        layer_4 {
-            bindings = <
-&kp ESC    &kp Q  &kp W  &kp E      &kp R     &kp T        &kp N1     &kp N2     &kp N3   &kp N4   &kp N0     &kp I
-&kp TAB    &kp A  &kp S  &kp D      &kp F     &kp G        &kp N5     &kp N6     &kp N7   &kp N8   &kp N9     &kp M
-&kp LSHFT  &kp Z  &kp X  &kp C      &kp V     &kp B        &mkp RCLK  &kp COMMA  &kp P    &kp H    &kp U      &kp K
-                         &kp LCTRL  &kp LGUI  &kp SPACE    &mkp MCLK  &mkp LCLK  &td_nump_gaming
-            >;
-            sensor-bindings = <&scroll_vertical_encoder>, <&scroll_vertical_encoder>;
-        };
+        // GAMING (Desactivada temporalmente)
+        // layer_gaming {
+        //     bindings = <
+        // &kp ESC    &kp Q  &kp W  &kp E      &kp R     &kp T        &kp N1     &kp N2     &kp N3   &kp N4   &kp N0     &kp I
+        // &kp TAB    &kp A  &kp S  &kp D      &kp F     &kp G        &kp N5     &kp N6     &kp N7   &kp N8   &kp N9     &kp M
+        // &kp LSHFT  &kp Z  &kp X  &kp C      &kp V     &kp B        &mkp RCLK  &kp COMMA  &kp P    &kp H    &kp U      &kp K
+        //                          &kp LCTRL  &kp LGUI  &kp SPACE    &mkp MCLK  &mkp LCLK  &td_nump_accent
+        //     >;
+        //     sensor-bindings = <&scroll_vertical_encoder>, <&scroll_vertical_encoder>;
+        // };
 
-        /* 5: ACCENT (Mantener Boton 1 Izq: á/é/í/ó/ú en vocales, ñ en N, @ en Q, Rueda=Volumen) */
-        layer_5 {
+        /* 4: ACCENT (2 toques manteniendo el 2do en Boton 3 Der: á/é/í/ó/ú en vocales, ñ en N, @ en Q) */
+        layer_4 {
             bindings = <
 &trans  &kp RA(Q)  &trans  &accent_e  &trans  &trans      &trans    &accent_u  &accent_i  &accent_o  &trans  &trans
 &trans  &accent_a  &trans  &trans     &trans  &trans      &trans    &trans     &trans     &trans     &trans  &trans
 &trans  &trans     &trans  &trans     &trans  &trans      &kp SEMI  &trans     &trans     &trans     &trans  &trans
                            &trans     &trans  &trans      &trans    &trans     &trans
+            >;
+            sensor-bindings = <&scroll_vertical_encoder>, <&scroll_vertical_encoder>;
+        };
+
+        /* 5: VOL (Mantener Boton 1 Izq: Rueda=Volumen + atajos de Windows Win+R/E/D/L/V/S/I/P/T/A/X/TAB/.) */
+        layer_5 {
+            bindings = <
+&trans      &trans      &trans        &kp LG(E) &kp LG(R) &kp LG(T)    &trans  &trans  &kp LG(I)  &trans      &kp LG(P)  &trans
+&kp LG(TAB) &kp LG(A)   &kp LG(LS(S)) &kp LG(D) &trans    &trans       &trans  &trans  &trans     &kp LG(L)   &trans     &trans
+&trans      &trans      &kp LG(X)     &trans    &kp LG(V) &trans       &trans  &trans  &trans     &kp LG(DOT) &trans     &trans
+                                      &trans    &trans    &trans       &trans  &trans  &trans
             >;
             sensor-bindings = <&volume_encoder>, <&volume_encoder>;
         };
