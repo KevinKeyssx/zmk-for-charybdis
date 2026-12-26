@@ -113,14 +113,14 @@
         compatible = "zmk,behavior-sensor-rotate";
         #sensor-binding-cells = <0>;
         bindings = <&msc SCRL_DOWN>, <&msc SCRL_UP>;
-        tap-ms = <60>;
+        tap-ms = <100>;
     };
 
     scroll_horizontal_encoder: scroll_horizontal_encoder {
         compatible = "zmk,behavior-sensor-rotate";
         #sensor-binding-cells = <0>;
         bindings = <&msc SCRL_LEFT>, <&msc SCRL_RIGHT>;
-        tap-ms = <60>;
+        tap-ms = <100>;
     };
 
     /* Volumen corregido (sentido invertido respecto al anterior) */
@@ -128,7 +128,7 @@
         compatible = "zmk,behavior-sensor-rotate";
         #sensor-binding-cells = <0>;
         bindings = <&kp C_VOL_DN>, <&kp C_VOL_UP>;
-        tap-ms = <60>;
+        tap-ms = <100>;
     };
 
     keymap {
