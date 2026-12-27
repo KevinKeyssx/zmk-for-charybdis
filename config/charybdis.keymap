@@ -101,6 +101,31 @@
             tap-ms = <10>;
             bindings = <&kp LBKT>, <&kp U>;
         };
+
+        /* Macros de energia para Windows en espanol (Win+X -> U -> S/A/R) */
+        pc_sleep: pc_sleep {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <20>;
+            tap-ms = <20>;
+            bindings = <&kp LG(X)>, <&macro_wait_time 250>, <&kp U>, <&macro_wait_time 150>, <&kp S>;
+        };
+
+        pc_shutdown: pc_shutdown {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <20>;
+            tap-ms = <20>;
+            bindings = <&kp LG(X)>, <&macro_wait_time 250>, <&kp U>, <&macro_wait_time 150>, <&kp A>;
+        };
+
+        pc_restart: pc_restart {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <20>;
+            tap-ms = <20>;
+            bindings = <&kp LG(X)>, <&macro_wait_time 250>, <&kp U>, <&macro_wait_time 150>, <&kp R>;
+        };
     };
 
     conditional_layers {
@@ -215,7 +240,7 @@
             display-name = "Win";
             bindings = <
 	&bt BT_CLR   &bt BT_SEL 0  &bt BT_SEL 1   &kp LG(E)  &kp LG(R)         &kp LG(T)          &kp LA(F4)    &kp C_AL_CALC  &kp LG(I)    &kp LG(P)    &kp LC(W)     &kp LA(F4)
-	&kp LG(TAB)  &kp LG(A)     &kp LS(LG(S))  &kp LG(D)  &kp LC(LG(LEFT))  &kp LC(LG(RIGHT))  &kp C_BRI_DN  &kp C_BRI_UP   &kp C_SLEEP  &kp LG(L)    &kp C_RESET   &kp C_POWER
+	&kp LG(TAB)  &kp LG(A)     &kp LS(LG(S))  &kp LG(D)  &kp LC(LG(LEFT))  &kp LC(LG(RIGHT))  &kp C_BRI_DN  &kp C_BRI_UP   &pc_sleep    &kp LG(L)    &pc_restart   &pc_shutdown
 	&bootloader  &sys_reset    &kp LG(X)      &trans     &kp LG(V)         &trans             &trans        &trans         &trans       &kp LG(DOT)  &trans        &trans
 	&trans       &trans        &trans         &trans     &trans            &trans
 >;
