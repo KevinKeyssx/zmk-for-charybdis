@@ -102,29 +102,29 @@
             bindings = <&kp LBKT>, <&kp U>;
         };
 
-        /* Macros de energia para Windows en espanol (Win+X -> U -> S/A/R) */
+        /* Macros de energia para Windows en espanol (Win+X -> G -> S/A/R) */
         pc_sleep: pc_sleep {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            wait-ms = <20>;
-            tap-ms = <20>;
-            bindings = <&kp LG(X)>, <&macro_wait_time 250>, <&kp U>, <&macro_wait_time 150>, <&kp S>;
+            wait-ms = <400>;
+            tap-ms = <40>;
+            bindings = <&kp LG(X)>, <&kp G>, <&kp S>;
         };
 
         pc_shutdown: pc_shutdown {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            wait-ms = <20>;
-            tap-ms = <20>;
-            bindings = <&kp LG(X)>, <&macro_wait_time 250>, <&kp U>, <&macro_wait_time 150>, <&kp A>;
+            wait-ms = <400>;
+            tap-ms = <40>;
+            bindings = <&kp LG(X)>, <&kp G>, <&kp A>;
         };
 
         pc_restart: pc_restart {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            wait-ms = <20>;
-            tap-ms = <20>;
-            bindings = <&kp LG(X)>, <&macro_wait_time 250>, <&kp U>, <&macro_wait_time 150>, <&kp R>;
+            wait-ms = <400>;
+            tap-ms = <40>;
+            bindings = <&kp LG(X)>, <&kp G>, <&kp R>;
         };
     };
 
